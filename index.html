@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GTA5RP // Report Counter</title><link rel="stylesheet" href="/style.css"></head>
+<body><main class="shell">
+<header><div><div class="eyebrow">GTA5RP / ADMIN PANEL</div><h1>REPORT<span>_</span>COUNTER</h1><p>Учёт отвеченных репортов</p></div><div class="cloud">● CLOUD SYSTEM</div></header>
+<section class="card auth" id="auth"><div class="tabs"><button class="tab active" id="loginTab">ВХОД</button><button class="tab" id="registerTab">РЕГИСТРАЦИЯ</button></div>
+<div id="loginForm"><label>ЛОГИН</label><input id="loginName" autocomplete="username" placeholder="Ваш логин"><label>ПАРОЛЬ</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Ваш пароль"><button class="wide" id="loginBtn">ВОЙТИ</button></div>
+<div id="registerForm" hidden><label>ЛОГИН</label><input id="regName" autocomplete="username" placeholder="Придумайте логин"><label>ПАРОЛЬ</label><input id="regPass" type="password" autocomplete="new-password" placeholder="Минимум 10 символов"><label>КОД-ПРИГЛАШЕНИЕ</label><input id="invite" placeholder="Код от владельца"><button class="wide" id="registerBtn">СОЗДАТЬ АККАУНТ</button></div><p class="error" id="authError"></p><small>Регистрация доступна только по приглашению владельца.</small></section>
+<section id="panel" hidden><div class="topline"><div>ПОЛЬЗОВАТЕЛЬ: <b id="who"></b><span id="role"></span></div><button class="outline" id="logout">ВЫЙТИ</button></div>
+<div class="stats"><article class="card"><small>ВСЕГО ОТВЕЧЕНО</small><strong id="total">0</strong><small>За всё время</small></article><article class="card"><small>СЕГОДНЯ</small><strong id="today">0</strong><small>По московскому времени</small></article></div>
+<section class="card action"><div><div class="eyebrow">QUICK ACTION</div><h2>Засчитать репорт</h2><p>Кнопка или горячая клавиша при открытой вкладке.</p></div><button class="add" id="add">＋ ДОБАВИТЬ <kbd id="hotkeyText">F6</kbd></button></section>
+<section class="card settings"><div><b>ГОРЯЧАЯ КЛАВИША</b><p>Работает, пока вкладка активна.</p></div><select id="hotkey"><option>F6</option><option>F7</option><option>F8</option><option>F9</option><option>F10</option><option>F11</option></select></section>
+<section class="card"><div class="historyhead"><div><div class="eyebrow">ACTIVITY LOG</div><h2>Моя история</h2></div><button class="outline" id="undo">ОТМЕНИТЬ ПОСЛЕДНИЙ</button></div><div id="entries"></div></section>
+<section class="card owner" id="owner" hidden><div class="eyebrow">OWNER CONTROL</div><h2>Управление приглашениями</h2><p>Создай одноразовый код и передай его администратору.</p><div class="inviteRow"><input id="inviteLabel" placeholder="Для кого (например, Admin 2)"><button id="makeInvite">СОЗДАТЬ КОД</button></div><div id="inviteResult"></div><h3>Аккаунты</h3><div id="users"></div></section>
+<footer>REPORT_COUNTER / PRIVATE ADMIN TOOL <span id="toast"></span></footer></section>
+</main><script src="/app.js"></script></body></html>
