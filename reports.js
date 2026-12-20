@@ -1,0 +1,8 @@
+import {json,currentUser} from "../_lib.js";
+function day(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Moscow",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
+export async function onRequest({request,env}){const u=await currentUser(request,env);if(!u)return json({error:"Войдите в аккаунт."},401);
+if(request.method==="GET"){const rows=await env.DB.prepare("SELECT id,created_at FROM reports WHERE user_id=? ORDER BY id DESC LIMIT 100").bind(u.id).all();const total=await env.DB.prepare("SELECT COUNT(*) n FROM reports WHERE user_id=?").bind(u.id).first();const today=await env.DB.prepare("SELECT COUNT(*) n FROM reports WHERE user_id=? AND day_key=?").bind(u.id,day()).first();const s=await env.DB.prepare("SELECT hotkey FROM user_settings WHERE user_id=?").bind(u.id).first();return json({entries:rows.results||[],total:total.n,today:today.n,hotkey:s?.hotkey||"F6"})}
+if(request.method==="POST"){await env.DB.prepare("INSERT INTO reports(user_id,created_at,day_key) VALUES(?,?,?)").bind(u.id,new Date().toISOString(),day()).run();return json({ok:true})}
+if(request.method==="DELETE"){const last=await env.DB.prepare("SELECT id FROM reports WHERE user_id=? ORDER BY id DESC LIMIT 1").bind(u.id).first();if(last)await env.DB.prepare("DELETE FROM reports WHERE id=? AND user_id=?").bind(last.id,u.id).run();return json({ok:true})}
+if(request.method==="PUT"){const {hotkey}=await request.json();if(!["F6","F7","F8","F9","F10","F11"].includes(hotkey))return json({error:"Недопустимая клавиша."},400);await env.DB.prepare("INSERT INTO user_settings(user_id,hotkey) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET hotkey=excluded.hotkey").bind(u.id,hotkey).run();return json({ok:true})}
+return json({error:"Метод не поддерживается."},405)}

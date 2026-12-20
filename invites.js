@@ -1,0 +1,3 @@
+import {json,currentUser,randomToken} from "../../_lib.js";
+const enc=new TextEncoder();async function tokenHash(t){const h=await crypto.subtle.digest("SHA-256",enc.encode(t));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+export async function onRequestPost({request,env}){const u=await currentUser(request,env);if(!u||u.role!=="owner")return json({error:"Недостаточно прав."},403);const {label}=await request.json();const code=randomToken(12);await env.DB.prepare("INSERT INTO invites(code_hash,label,created_by,created_at,expires_at) VALUES(?,?,?,?,?)").bind(await tokenHash(code),String(label||"").slice(0,50),u.id,Date.now(),Date.now()+7*86400000).run();return json({code})}
