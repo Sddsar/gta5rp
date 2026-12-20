@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GTA5RP // Report Counter</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header><div><div class="eyebrow">ADMIN TOOL / GTA5RP</div><h1>REPORT<span>_</span>COUNTER</h1><p class="sub">Ручной учёт отвеченных репортов</p></div><div class="status"><i></i> CLOUD SYNC</div></header>
+    <section class="auth card" id="auth">
+      <label for="pin">ADMIN PIN</label><div class="authrow"><input id="pin" type="password" placeholder="Введите PIN-код"><button id="login">ВОЙТИ</button></div>
+      <small>PIN задаётся в настройках Cloudflare Pages как переменная ADMIN_PIN.</small><p class="error" id="authError"></p>
+    </section>
+    <section id="app" hidden>
+      <div class="stats">
+        <article class="card"><span>ВСЕГО ОТВЕЧЕНО</span><strong id="total">0</strong><small>За всё время</small></article>
+        <article class="card"><span>СЕГОДНЯ</span><strong id="today">0</strong><small>Текущий день</small></article>
+      </div>
+      <section class="card control">
+        <div><div class="eyebrow">QUICK ACTION</div><h2>Засчитать репорт</h2><p>Нажми кнопку или горячую клавишу, пока открыта эта вкладка.</p></div>
+        <button class="add" id="add">＋ ДОБАВИТЬ <kbd id="hotkeyView">F6</kbd></button>
+      </section>
+      <section class="card settings">
+        <div><label for="hotkey">ГОРЯЧАЯ КЛАВИША</label><p>Работает, когда страница активна.</p></div>
+        <select id="hotkey"><option>F6</option><option>F7</option><option>F8</option><option>F9</option><option>F10</option><option>F11</option></select>
+      </section>
+      <section class="card history">
+        <div class="historyhead"><div><div class="eyebrow">ACTIVITY LOG</div><h2>История</h2></div><button class="quiet" id="undo">ОТМЕНИТЬ ПОСЛЕДНИЙ</button></div>
+        <div id="entries" class="entries"><p class="empty">Пока записей нет.</p></div>
+      </section>
+      <footer><span>REPORT_COUNTER v1.0</span><button class="quiet" id="logout">ВЫЙТИ</button></footer>
+    </section>
+    <p class="toast" id="toast"></p>
+  </main><script src="/app.js"></script>
+</body></html>

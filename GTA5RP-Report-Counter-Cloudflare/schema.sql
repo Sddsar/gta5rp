@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS reports (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  created_at TEXT NOT NULL,
+  day_key TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_reports_day ON reports(day_key);
+CREATE TABLE IF NOT EXISTS settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
